@@ -1,0 +1,1762 @@
+{
+  "gpu": "NVIDIA L40",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "triton": "3.8.0",
+  "seed": 8341,
+  "samples_per_method": 20,
+  "calls_per_cuda_graph": 24,
+  "fixed_prefix_assumption": "Host knows the valid prefix length before CUDA Graph capture",
+  "cases": [
+    {
+      "capacity": 512,
+      "valid_positions": 385,
+      "scale": 0.08838834764831845,
+      "query_stride": [
+        1536,
+        128,
+        128,
+        1
+      ],
+      "key_stride": [
+        131072,
+        65536,
+        128,
+        1
+      ],
+      "value_stride": [
+        131072,
+        65536,
+        128,
+        1
+      ],
+      "mask_stride": [
+        512,
+        512,
+        512,
+        1
+      ],
+      "aligned_mask_stride": [
+        512,
+        512,
+        512,
+        1
+      ],
+      "errors": {
+        "grouped_sdpa": {
+          "max_abs_error": 0.0007043331861495972,
+          "mean_abs_error": 0.00013687362661585212,
+          "mismatched_after_bf16_rounding": 598
+        },
+        "grouped_sdpa_aligned_mask": {
+          "max_abs_error": 0.0007043331861495972,
+          "mean_abs_error": 0.00013687362661585212,
+          "mismatched_after_bf16_rounding": 598
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "max_abs_error": 0.0006358027458190918,
+          "mean_abs_error": 0.0001371597172692418,
+          "mismatched_after_bf16_rounding": 590
+        },
+        "flash_gqa_fixed_prefix": {
+          "max_abs_error": 0.0006358027458190918,
+          "mean_abs_error": 0.0001371597172692418,
+          "mismatched_after_bf16_rounding": 590
+        },
+        "split_kv_64": {
+          "max_abs_error": 0.0007056593894958496,
+          "mean_abs_error": 0.0001316859998041764,
+          "mismatched_after_bf16_rounding": 559
+        }
+      },
+      "latency": {
+        "grouped_sdpa": {
+          "samples_us": [
+            33.228000005086265,
+            33.10399999221166,
+            33.06266665458679,
+            33.10666730006536,
+            33.143999675909676,
+            33.15199911594391,
+            33.10933212439219,
+            33.145333329836525,
+            33.06666761636734,
+            33.15066546201706,
+            33.10533364613851,
+            33.10933212439219,
+            33.10933212439219,
+            33.10933212439219,
+            33.10933212439219,
+            33.74933451414108,
+            33.06666761636734,
+            33.15199911594391,
+            33.19333245356878,
+            33.19466610749563
+          ],
+          "median_us": 33.10933212439219
+        },
+        "grouped_sdpa_aligned_mask": {
+          "samples_us": [
+            33.19466610749563,
+            33.10800095399221,
+            33.15199911594391,
+            33.23200096686681,
+            33.23733309904734,
+            33.23733309904734,
+            33.19066762924194,
+            33.148000637690224,
+            33.23733309904734,
+            33.23733309904734,
+            33.15199911594391,
+            33.142666021982826,
+            33.23200096686681,
+            33.23466579119364,
+            33.23333213726679,
+            33.15199911594391,
+            33.188000321388245,
+            33.10933212439219,
+            33.230667312939964,
+            33.15199911594391
+          ],
+          "median_us": 33.19266686836879
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "samples_us": [
+            9.17066695789496,
+            9.07866656780243,
+            9.122666592399279,
+            9.045333291093508,
+            9.130666653315226,
+            9.045333291093508,
+            9.07866656780243,
+            9.045333291093508,
+            9.130666653315226,
+            9.036000197132429,
+            9.088000282645226,
+            9.045333291093508,
+            9.088000282645226,
+            9.173333023985228,
+            9.088000282645226,
+            9.085333595673243,
+            9.082666908701261,
+            9.002666920423508,
+            9.130666653315226,
+            9.088000282645226
+          ],
+          "median_us": 9.086666939159233
+        },
+        "flash_gqa_fixed_prefix": {
+          "samples_us": [
+            9.163999930024147,
+            9.045333291093508,
+            9.045333291093508,
+            9.088000282645226,
+            9.045333291093508,
+            9.044000258048376,
+            9.002666920423508,
+            9.002666920423508,
+            9.082666908701261,
+            9.088000282645226,
+            9.045333291093508,
+            9.088000282645226,
+            9.002666920423508,
+            9.088000282645226,
+            9.088000282645226,
+            9.045333291093508,
+            9.088000282645226,
+            9.045333291093508,
+            9.081333254774412,
+            9.077333534757296
+          ],
+          "median_us": 9.061333412925402
+        },
+        "split_kv_64": {
+          "samples_us": [
+            4.2666665588816,
+            4.2666665588816,
+            4.394666602214177,
+            4.309333239992459,
+            4.257333464920521,
+            4.390666571756204,
+            4.2666665588816,
+            4.2666665588816,
+            4.301333179076512,
+            4.390666571756204,
+            4.305333209534486,
+            4.2666665588816,
+            4.2666665588816,
+            4.389333228270213,
+            4.2666665588816,
+            4.309333239992459,
+            4.2239998777707415,
+            4.389333228270213,
+            4.2666665588816,
+            4.38533319781224
+          ],
+          "median_us": 4.283999868979056
+        }
+      },
+      "sample_orders": [
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ],
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ]
+      ],
+      "sdpa_ops": {
+        "grouped_sdpa": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_aligned_mask": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "flash_gqa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "split_kv_64": []
+      }
+    },
+    {
+      "capacity": 2175,
+      "valid_positions": 2048,
+      "scale": 0.08838834764831845,
+      "query_stride": [
+        1536,
+        128,
+        128,
+        1
+      ],
+      "key_stride": [
+        556800,
+        278400,
+        128,
+        1
+      ],
+      "value_stride": [
+        556800,
+        278400,
+        128,
+        1
+      ],
+      "mask_stride": [
+        2175,
+        2175,
+        2175,
+        1
+      ],
+      "aligned_mask_stride": [
+        2176,
+        2176,
+        2176,
+        1
+      ],
+      "errors": {
+        "grouped_sdpa": {
+          "max_abs_error": 0.0003121495246887207,
+          "mean_abs_error": 6.177048635436222e-05,
+          "mismatched_after_bf16_rounding": 655
+        },
+        "grouped_sdpa_aligned_mask": {
+          "max_abs_error": 0.0003121495246887207,
+          "mean_abs_error": 6.177048635436222e-05,
+          "mismatched_after_bf16_rounding": 655
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "max_abs_error": 0.0003705322742462158,
+          "mean_abs_error": 5.7052133342949674e-05,
+          "mismatched_after_bf16_rounding": 599
+        },
+        "flash_gqa_fixed_prefix": {
+          "max_abs_error": 0.0003705322742462158,
+          "mean_abs_error": 5.7052133342949674e-05,
+          "mismatched_after_bf16_rounding": 599
+        },
+        "split_kv_64": {
+          "max_abs_error": 0.0003121495246887207,
+          "mean_abs_error": 5.515100201591849e-05,
+          "mismatched_after_bf16_rounding": 582
+        }
+      },
+      "latency": {
+        "grouped_sdpa": {
+          "samples_us": [
+            115.20000298817952,
+            114.98666803042094,
+            114.90000287691753,
+            115.01733462015788,
+            114.88667130470276,
+            114.98666803042094,
+            114.85866705576579,
+            114.97599879900615,
+            114.90000287691753,
+            115.20000298817952,
+            114.94400103886922,
+            114.94400103886922,
+            114.93333180745442,
+            114.94400103886922,
+            114.90000287691753,
+            114.94400103886922,
+            114.8520012696584,
+            114.98666803042094,
+            114.9013340473175,
+            114.98666803042094
+          ],
+          "median_us": 114.94400103886922
+        },
+        "grouped_sdpa_aligned_mask": {
+          "samples_us": [
+            115.02933502197266,
+            114.97732996940613,
+            114.98666803042094,
+            114.97333645820618,
+            114.98666803042094,
+            114.98666803042094,
+            118.99200081825256,
+            114.97732996940613,
+            114.94400103886922,
+            114.9013340473175,
+            115.02933502197266,
+            114.93733525276184,
+            115.06666739781697,
+            114.97333645820618,
+            115.01466234525044,
+            114.98666803042094,
+            114.97466762860616,
+            114.93999759356181,
+            115.02933502197266,
+            114.9013340473175
+          ],
+          "median_us": 114.98199899991354
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "samples_us": [
+            10.922666639089584,
+            10.821333775917688,
+            10.922666639089584,
+            10.751999914646149,
+            10.837333897749582,
+            10.879999647537867,
+            10.911999891201654,
+            10.751999914646149,
+            10.879999647537867,
+            10.784000158309937,
+            10.922666639089584,
+            10.794666906197866,
+            10.915999611218771,
+            10.751999914646149,
+            10.879999647537867,
+            10.794666906197866,
+            10.869332899649939,
+            10.830666869878769,
+            10.879999647537867,
+            10.837333897749582
+          ],
+          "median_us": 10.85333339869976
+        },
+        "flash_gqa_fixed_prefix": {
+          "samples_us": [
+            10.837333897749582,
+            10.787999878327051,
+            10.794666906197866,
+            10.837333897749582,
+            10.870666553576788,
+            10.794666906197866,
+            10.837333897749582,
+            10.751999914646149,
+            10.794666906197866,
+            10.837333897749582,
+            10.837333897749582,
+            10.922666639089584,
+            10.830666869878769,
+            10.794666906197866,
+            10.879999647537867,
+            10.794666906197866,
+            10.832000523805618,
+            10.785333812236786,
+            10.866666833559671,
+            10.794666906197866
+          ],
+          "median_us": 10.831333696842194
+        },
+        "split_kv_64": {
+          "samples_us": [
+            4.864000094433625,
+            4.906666775544484,
+            4.942666739225388,
+            4.992000137766202,
+            4.891999997198582,
+            4.992000137766202,
+            4.864000094433625,
+            4.949333456655343,
+            4.906666775544484,
+            5.119999870657921,
+            4.864000094433625,
+            4.821333413322766,
+            4.992000137766202,
+            4.906666775544484,
+            4.905333432058494,
+            4.9826667333642645,
+            4.850666659573714,
+            4.949333456655343,
+            4.821333413322766,
+            4.949333456655343
+          ],
+          "median_us": 4.906666775544484
+        }
+      },
+      "sample_orders": [
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ],
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ]
+      ],
+      "sdpa_ops": {
+        "grouped_sdpa": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_aligned_mask": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "flash_gqa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "split_kv_64": []
+      }
+    },
+    {
+      "capacity": 4223,
+      "valid_positions": 4096,
+      "scale": 0.08838834764831845,
+      "query_stride": [
+        1536,
+        128,
+        128,
+        1
+      ],
+      "key_stride": [
+        1081088,
+        540544,
+        128,
+        1
+      ],
+      "value_stride": [
+        1081088,
+        540544,
+        128,
+        1
+      ],
+      "mask_stride": [
+        4223,
+        4223,
+        4223,
+        1
+      ],
+      "aligned_mask_stride": [
+        4224,
+        4224,
+        4224,
+        1
+      ],
+      "errors": {
+        "grouped_sdpa": {
+          "max_abs_error": 0.00020866841077804565,
+          "mean_abs_error": 4.186454680166207e-05,
+          "mismatched_after_bf16_rounding": 611
+        },
+        "grouped_sdpa_aligned_mask": {
+          "max_abs_error": 0.00020866841077804565,
+          "mean_abs_error": 4.186454680166207e-05,
+          "mismatched_after_bf16_rounding": 611
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "max_abs_error": 0.00031522661447525024,
+          "mean_abs_error": 4.0324248402612284e-05,
+          "mismatched_after_bf16_rounding": 573
+        },
+        "flash_gqa_fixed_prefix": {
+          "max_abs_error": 0.00031522661447525024,
+          "mean_abs_error": 4.0324248402612284e-05,
+          "mismatched_after_bf16_rounding": 573
+        },
+        "split_kv_64": {
+          "max_abs_error": 0.00020866841077804565,
+          "mean_abs_error": 3.9097452827263623e-05,
+          "mismatched_after_bf16_rounding": 582
+        }
+      },
+      "latency": {
+        "grouped_sdpa": {
+          "samples_us": [
+            213.4079933166504,
+            213.28266461690268,
+            213.12000354131064,
+            213.16266059875488,
+            213.07732661565146,
+            213.45200141270956,
+            213.07732661565146,
+            213.16266059875488,
+            213.07732661565146,
+            213.23333183924356,
+            212.90665864944458,
+            212.98933029174805,
+            213.03466955820718,
+            213.03466955820718,
+            212.94933557510376,
+            212.9866679509481,
+            212.98267443974814,
+            213.12000354131064,
+            212.90665864944458,
+            213.02533149719238
+          ],
+          "median_us": 213.07732661565146
+        },
+        "grouped_sdpa_aligned_mask": {
+          "samples_us": [
+            213.28532695770264,
+            213.1519913673401,
+            213.28532695770264,
+            213.16266059875488,
+            213.1613294283549,
+            213.5039965311686,
+            213.20533752441406,
+            213.06933959325156,
+            213.19866180419922,
+            213.07732661565146,
+            212.991992632548,
+            212.90665864944458,
+            213.03466955820718,
+            213.03466955820718,
+            213.07732661565146,
+            213.03466955820718,
+            212.9853367805481,
+            212.991992632548,
+            213.03466955820718,
+            212.9453420639038
+          ],
+          "median_us": 213.0733331044515
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "samples_us": [
+            13.440000514189402,
+            13.269333789745966,
+            13.440000514189402,
+            13.269333789745966,
+            13.394666214783987,
+            13.269333789745966,
+            13.397333522637686,
+            13.269333789745966,
+            13.397333522637686,
+            14.03733342885971,
+            13.354666531085968,
+            13.22666679819425,
+            13.440000514189402,
+            13.434667140245438,
+            13.397333522637686,
+            13.269333789745966,
+            13.397333522637686,
+            13.22666679819425,
+            13.397333522637686,
+            13.22666679819425
+          ],
+          "median_us": 13.395999868710836
+        },
+        "flash_gqa_fixed_prefix": {
+          "samples_us": [
+            13.31199953953425,
+            13.394666214783987,
+            13.31199953953425,
+            13.386666774749756,
+            13.440000514189402,
+            13.269333789745966,
+            13.30533375342687,
+            13.268000135819117,
+            13.31199953953425,
+            13.261333107948303,
+            13.22666679819425,
+            13.269333789745966,
+            13.22666679819425,
+            13.397333522637686,
+            13.269333789745966,
+            13.269333789745966,
+            13.25466608007749,
+            13.269333789745966,
+            13.262666761875153,
+            13.354666531085968
+          ],
+          "median_us": 13.269333789745966
+        },
+        "split_kv_64": {
+          "samples_us": [
+            5.375999957323074,
+            5.32666655878226,
+            5.333333586653073,
+            6.0973335057497025,
+            5.374666924277942,
+            5.503999690214793,
+            5.328000212709109,
+            5.461333319544792,
+            5.2906665951013565,
+            5.461333319544792,
+            5.2906665951013565,
+            5.333333586653073,
+            5.366666863361995,
+            5.759999776879947,
+            5.490666876236598,
+            5.418666948874791,
+            5.333333586653073,
+            5.418666948874791,
+            5.364000176390012,
+            5.450666571656863
+          ],
+          "median_us": 5.3753334408005085
+        }
+      },
+      "sample_orders": [
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ],
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ]
+      ],
+      "sdpa_ops": {
+        "grouped_sdpa": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_aligned_mask": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "flash_gqa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "split_kv_64": []
+      }
+    },
+    {
+      "capacity": 8319,
+      "valid_positions": 8192,
+      "scale": 0.08838834764831845,
+      "query_stride": [
+        1536,
+        128,
+        128,
+        1
+      ],
+      "key_stride": [
+        2129664,
+        1064832,
+        128,
+        1
+      ],
+      "value_stride": [
+        2129664,
+        1064832,
+        128,
+        1
+      ],
+      "mask_stride": [
+        8319,
+        8319,
+        8319,
+        1
+      ],
+      "aligned_mask_stride": [
+        8320,
+        8320,
+        8320,
+        1
+      ],
+      "errors": {
+        "grouped_sdpa": {
+          "max_abs_error": 0.00015923753380775452,
+          "mean_abs_error": 3.201617073500529e-05,
+          "mismatched_after_bf16_rounding": 658
+        },
+        "grouped_sdpa_aligned_mask": {
+          "max_abs_error": 0.00015923753380775452,
+          "mean_abs_error": 3.201617073500529e-05,
+          "mismatched_after_bf16_rounding": 658
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "max_abs_error": 0.00017124414443969727,
+          "mean_abs_error": 2.88763694697991e-05,
+          "mismatched_after_bf16_rounding": 581
+        },
+        "flash_gqa_fixed_prefix": {
+          "max_abs_error": 0.00017124414443969727,
+          "mean_abs_error": 2.88763694697991e-05,
+          "mismatched_after_bf16_rounding": 581
+        },
+        "split_kv_64": {
+          "max_abs_error": 0.00016538426280021667,
+          "mean_abs_error": 2.8323931474005803e-05,
+          "mismatched_after_bf16_rounding": 562
+        }
+      },
+      "latency": {
+        "grouped_sdpa": {
+          "samples_us": [
+            408.66132577260333,
+            408.98799896240234,
+            408.05331865946454,
+            408.14801057179767,
+            407.5946807861328,
+            413.0133390426636,
+            407.50400225321454,
+            407.8413248062134,
+            407.93601671854657,
+            408.4479808807373,
+            408.02133083343506,
+            409.3000094095866,
+            409.2080195744832,
+            409.2880090077718,
+            409.89867846171063,
+            409.33998425801593,
+            408.31998984018963,
+            408.8746706644694,
+            408.4906578063965,
+            408.31200281778973
+          ],
+          "median_us": 408.4693193435669
+        },
+        "grouped_sdpa_aligned_mask": {
+          "samples_us": [
+            408.4479808807373,
+            408.78931681315106,
+            408.74401728312176,
+            407.7613353729248,
+            407.7226718266805,
+            407.7533483505249,
+            407.6799949010213,
+            407.7226718266805,
+            408.1066846847534,
+            408.350666364034,
+            408.06400775909424,
+            409.04533863067627,
+            409.34399763743085,
+            408.1066846847534,
+            409.30132071177167,
+            409.34399763743085,
+            408.30667813618976,
+            408.66132577260333,
+            408.57064723968506,
+            408.1919987996419
+          ],
+          "median_us": 408.3286722501119
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "samples_us": [
+            18.38933303952217,
+            18.944000204404194,
+            18.432000031073887,
+            18.122666825850803,
+            18.84933312733968,
+            18.133333573738735,
+            18.29466720422109,
+            18.207999567190807,
+            18.297333270311356,
+            18.1746669113636,
+            18.26133330663045,
+            18.133333573738735,
+            18.258667240540188,
+            18.173333257436752,
+            18.29199989636739,
+            18.17600056529045,
+            18.26133330663045,
+            18.17600056529045,
+            18.258667240540188,
+            18.12533289194107
+          ],
+          "median_us": 18.258667240540188
+        },
+        "flash_gqa_fixed_prefix": {
+          "samples_us": [
+            18.17600056529045,
+            18.119999517997105,
+            18.090666582187016,
+            18.165333817402523,
+            18.162666509548824,
+            18.121333171923954,
+            18.122666825850803,
+            18.133333573738735,
+            18.17600056529045,
+            18.20666715502739,
+            18.090666582187016,
+            18.0479995906353,
+            18.164000163475674,
+            18.133333573738735,
+            18.17600056529045,
+            18.119999517997105,
+            18.133333573738735,
+            18.133333573738735,
+            18.090666582187016,
+            18.0479995906353
+          ],
+          "median_us": 18.133333573738735
+        },
+        "split_kv_64": {
+          "samples_us": [
+            6.653333082795143,
+            6.523999695976575,
+            6.570666407545407,
+            6.784000123540561,
+            6.514666602015495,
+            6.655999769767125,
+            6.569333374500275,
+            6.741333131988843,
+            6.570666407545407,
+            6.698666761318843,
+            6.74000009894371,
+            6.528000036875407,
+            6.732000038027763,
+            6.655999769767125,
+            6.526666382948558,
+            6.685333326458931,
+            6.52133362988631,
+            6.982666750748952,
+            6.570666407545407,
+            6.6973331073919935
+          ],
+          "median_us": 6.654666426281134
+        }
+      },
+      "sample_orders": [
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ],
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ]
+      ],
+      "sdpa_ops": {
+        "grouped_sdpa": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_aligned_mask": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "flash_gqa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "split_kv_64": []
+      }
+    },
+    {
+      "capacity": 16511,
+      "valid_positions": 16384,
+      "scale": 0.08838834764831845,
+      "query_stride": [
+        1536,
+        128,
+        128,
+        1
+      ],
+      "key_stride": [
+        4226816,
+        2113408,
+        128,
+        1
+      ],
+      "value_stride": [
+        4226816,
+        2113408,
+        128,
+        1
+      ],
+      "mask_stride": [
+        16511,
+        16511,
+        16511,
+        1
+      ],
+      "aligned_mask_stride": [
+        16512,
+        16512,
+        16512,
+        1
+      ],
+      "errors": {
+        "grouped_sdpa": {
+          "max_abs_error": 0.00013472512364387512,
+          "mean_abs_error": 2.2378400899469852e-05,
+          "mismatched_after_bf16_rounding": 616
+        },
+        "grouped_sdpa_aligned_mask": {
+          "max_abs_error": 0.00013472512364387512,
+          "mean_abs_error": 2.2378400899469852e-05,
+          "mismatched_after_bf16_rounding": 616
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "max_abs_error": 0.000138893723487854,
+          "mean_abs_error": 2.110808782163076e-05,
+          "mismatched_after_bf16_rounding": 567
+        },
+        "flash_gqa_fixed_prefix": {
+          "max_abs_error": 0.000138893723487854,
+          "mean_abs_error": 2.110808782163076e-05,
+          "mismatched_after_bf16_rounding": 567
+        },
+        "split_kv_64": {
+          "max_abs_error": 0.00013966858386993408,
+          "mean_abs_error": 2.0170467905700207e-05,
+          "mismatched_after_bf16_rounding": 515
+        }
+      },
+      "latency": {
+        "grouped_sdpa": {
+          "samples_us": [
+            801.0666370391846,
+            799.5306650797526,
+            799.4453112284342,
+            799.4879881540934,
+            800.1653353373209,
+            800.1573085784912,
+            799.4013627370199,
+            799.402634302775,
+            799.3173599243164,
+            800.597349802653,
+            799.4879881540934,
+            800.2133369445801,
+            799.1466522216797,
+            798.9760239919027,
+            799.349308013916,
+            800.0853061676025,
+            802.5173346201578,
+            802.9013474782308,
+            802.2186756134033,
+            802.2613525390625
+          ],
+          "median_us": 799.8079856236775
+        },
+        "grouped_sdpa_aligned_mask": {
+          "samples_us": [
+            800.9320100148519,
+            799.5266914367676,
+            799.7013727823893,
+            798.805316289266,
+            800.2026875813802,
+            800.2133369445801,
+            799.5306650797526,
+            799.3600368499756,
+            799.2746829986572,
+            800.5426724751791,
+            799.3173599243164,
+            800.2986907958984,
+            800.3280162811279,
+            799.5733420054117,
+            800.2560138702393,
+            800.1706600189209,
+            802.7306397755941,
+            802.6453653971354,
+            802.67333984375,
+            802.2186756134033
+          ],
+          "median_us": 800.2080122629802
+        },
+        "grouped_sdpa_fixed_prefix": {
+          "samples_us": [
+            33.19466610749563,
+            32.89599965016047,
+            32.93866664171219,
+            32.885332902272545,
+            32.93866664171219,
+            32.85333265860876,
+            32.92533258597056,
+            32.81066566705704,
+            32.98133363326391,
+            33.02400062481562,
+            33.06666761636734,
+            32.81066566705704,
+            33.06533396244049,
+            32.93866664171219,
+            33.06666761636734,
+            32.93866664171219,
+            33.06666761636734,
+            32.93866664171219,
+            33.06266665458679,
+            32.85333265860876
+          ],
+          "median_us": 32.93866664171219
+        },
+        "flash_gqa_fixed_prefix": {
+          "samples_us": [
+            32.93866664171219,
+            32.76800115903219,
+            32.85199900468191,
+            32.81066566705704,
+            32.85333265860876,
+            32.81066566705704,
+            32.85333265860876,
+            32.98133363326391,
+            32.85333265860876,
+            32.85199900468191,
+            32.89599965016047,
+            32.84666687250137,
+            32.88800021012624,
+            32.89599965016047,
+            32.89599965016047,
+            32.89599965016047,
+            32.85333265860876,
+            32.85333265860876,
+            32.92533258597056,
+            32.89599965016047
+          ],
+          "median_us": 32.85333265860876
+        },
+        "split_kv_64": {
+          "samples_us": [
+            8.703999842206636,
+            8.618666479984919,
+            8.618666479984919,
+            8.874666566650072,
+            8.703999842206636,
+            8.746666833758354,
+            8.576000109314919,
+            9.045333291093508,
+            8.656000097592672,
+            8.789333204428354,
+            8.661333471536636,
+            8.614666759967804,
+            8.646666382749876,
+            8.861333131790161,
+            8.700000122189522,
+            8.788000171383223,
+            8.73999980588754,
+            8.789333204428354,
+            8.65333341062069,
+            8.746666833758354
+          ],
+          "median_us": 8.703999842206636
+        }
+      },
+      "sample_orders": [
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ],
+        [
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64"
+        ],
+        [
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa"
+        ],
+        [
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask"
+        ],
+        [
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix"
+        ],
+        [
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "split_kv_64",
+          "grouped_sdpa",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa_fixed_prefix",
+          "flash_gqa_fixed_prefix"
+        ],
+        [
+          "flash_gqa_fixed_prefix",
+          "grouped_sdpa_fixed_prefix",
+          "grouped_sdpa_aligned_mask",
+          "grouped_sdpa",
+          "split_kv_64"
+        ]
+      ],
+      "sdpa_ops": {
+        "grouped_sdpa": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_aligned_mask": [
+          "aten::_scaled_dot_product_efficient_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "grouped_sdpa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "flash_gqa_fixed_prefix": [
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "split_kv_64": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,4230 @@
+{
+  "gpu": "NVIDIA L40",
+  "torch": "2.14.1+cu130",
+  "triton": "3.8.0",
+  "seed": 7711,
+  "samples": 48,
+  "graph_calls": 32,
+  "generator_sha256": {
+    "baseline": "07856480e26ea72beeb323af082d8fe70688f28da3d1b7755bc2a3ecea0b7611",
+    "cse": "d9646e7855b99efe4494236bf58fc106f8743e4f4b9011b6e36989d6e7e25e6f"
+  },
+  "cases": {
+    "same_input": [
+      {
+        "shape": [
+          257,
+          513
+        ],
+        "latency": {
+          "baseline": {
+            "samples_us": [
+              2.015999983996153,
+              1.9839999731630087,
+              1.9199999514967203,
+              1.888000057078898,
+              1.9199999514967203,
+              1.9180000526830554,
+              1.888000057078898,
+              1.888000057078898,
+              2.687999978661537,
+              1.9199999514967203,
+              1.9199999514967203,
+              1.8870000494644046,
+              1.888000057078898,
+              1.9519999623298645,
+              1.9450000254437327,
+              1.9199999514967203,
+              1.888000057078898,
+              1.888000057078898,
+              1.888000057078898,
+              1.888000057078898,
+              1.888000057078898,
+              1.9120000069960952,
+              1.8560000462457538,
+              1.9199999514967203,
+              1.9150000298395753,
+              1.917000045068562,
+              1.9759999122470617,
+              1.9120000069960952,
+              1.888000057078898,
+              1.9160000374540687,
+              1.888000057078898,
+              1.888000057078898,
+              1.9470000406727195,
+              1.9199999514967203,
+              1.9120000069960952,
+              1.888000057078898,
+              1.888000057078898,
+              1.888000057078898,
+              1.888000057078898,
+              1.9199999514967203,
+              1.888000057078898,
+              1.9130000146105886,
+              1.9199999514967203,
+              1.888000057078898,
+              1.888000057078898,
+              1.9199999514967203,
+              1.888000057078898,
+              1.888000057078898
+            ],
+            "median_us": 1.9120000069960952
+          },
+          "cse": {
+            "samples_us": [
+              1.9809999503195286,
+              1.9199999514967203,
+              2.0099999383091927,
+              1.9199999514967203,
+              1.888000057078898,
+              1.888000057078898,
+              1.9150000298395753,
+              1.9809999503195286,
+              1.9199999514967203,
+              1.9199999514967203,
+              1.9199999514967203,
+              1.888000057078898,
+              1.9199999514967203,
+              1.9130000146105886,
+              1.888000057078898,
+              1.9120000069960952,
+              1.9120000069960952,
+              1.888000057078898,
+              1.9199999514967203,
+              1.981999957934022,
+              1.9199999514967203,
+              1.888000057078898,
+              1.9160000374540687,
+              1.888000057078898,
+              1.9199999514967203,
+              1.9180000526830554,
+              1.9519999623298645,
+              1.9199999514967203,
+              1.9199999514967203,
+              1.9199999514967203,
+              1.888000057078898,
+              1.888000057078898,
+              1.918999943882227,
+              1.9519999623298645,
+              1.888000057078898,
+              1.9199999514967203,
+              1.888000057078898,
+              1.9199999514967203,
+              1.9519999623298645,
+              1.888000057078898,
+              1.888000057078898,
+              1.888000057078898,
+              1.9199999514967203,
+              1.888000057078898,
+              1.9519999623298645,
+              2.463999902829528,
+              1.9199999514967203,
+              1.888000057078898
+            ],
+            "median_us": 1.9199999514967203
+          }
+        },
+        "sample_orders": [
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ]
+        ],
+        "paired_ratio_vs_baseline": 1.0,
+        "kernels": {
+          "baseline": {
+            "kernel": "pointwise_cb05a3b0a4b0d1643f23",
+            "source_sha256": "7ab72a291ed2b8997158db198b1e2eb472674850b0c949852930a72852b7a7c1",
+            "ptx": "ptx/pointwise_cb05a3b0a4b0d1643f23-1024x4-31220b479854.ptx",
+            "ptx_sha256": "31220b479854d3d0f9f156ed1677489ba4664f6ab8c09d0fadd6cb5f60eacb5a",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 24,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_cb05a3b0a4b0d1643f23",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=2] = placeholder[target=L_left_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_left_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0
+              ],
+              "tensor_loads": 1,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0
+                ],
+                "loads": [
+                  0
+                ],
+                "result": 11,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 1,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 2,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 3
+                      },
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 6
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 8
+                      },
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 5
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      257,
+                      513
+                    ]
+                  ],
+                  "output_shape": [
+                    257,
+                    513
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    257,
+                    513
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 1024,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_cb05a3b0a4b0d1643f23": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_cb05a3b0a4b0d1643f23(x0, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 513 + cols\n    valid = cols < 513\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v2 = v0 - v1\n    v3 = libdevice.exp(v2)\n    v4 = tl.sum(tl.where(valid, v3, 0.0), axis=0)\n    v5 = tl.div_rn(v3, v4)\n    v6 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v7 = v0 - v6\n    v8 = libdevice.exp(v7)\n    v9 = tl.sum(tl.where(valid, v8, 0.0), axis=0)\n    v10 = tl.div_rn(v8, v9)\n    v11 = v5 + v10\n    tl.store(out + idx, v11, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_cb05a3b0a4b0d1643f23",
+              "grid": [
+                257,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/same_input-257x513-baseline.json"
+          },
+          "cse": {
+            "kernel": "pointwise_67602ea41ec10000b2fe",
+            "source_sha256": "0fa0016198b67955d5d05c3b353cc82d8d4caa030ab2ca8a422afac1d315d7c8",
+            "ptx": "ptx/pointwise_67602ea41ec10000b2fe-1024x4-1f46835c6c0a.ptx",
+            "ptx_sha256": "1f46835c6c0a24087d14d3efa14821d6718f064f9afc5edd3e521928d2ff0476",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 24,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_67602ea41ec10000b2fe",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=2] = placeholder[target=L_left_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_left_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0
+              ],
+              "tensor_loads": 1,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0
+                ],
+                "loads": [
+                  0
+                ],
+                "result": 6,
+                "cse_eliminated": 1,
+                "instructions": [
+                  {
+                    "result": 1,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 2,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 3
+                      },
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 5
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      257,
+                      513
+                    ]
+                  ],
+                  "output_shape": [
+                    257,
+                    513
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    257,
+                    513
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 1024,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_67602ea41ec10000b2fe": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_67602ea41ec10000b2fe(x0, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 513 + cols\n    valid = cols < 513\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v2 = v0 - v1\n    v3 = libdevice.exp(v2)\n    v4 = tl.sum(tl.where(valid, v3, 0.0), axis=0)\n    v5 = tl.div_rn(v3, v4)\n    v6 = v5 + v5\n    tl.store(out + idx, v6, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_67602ea41ec10000b2fe",
+              "grid": [
+                257,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/same_input-257x513-cse.json"
+          }
+        },
+        "errors_vs_fp64": {
+          "baseline": {
+            "finite_elements": 131841,
+            "nan_elements": 0,
+            "max_abs_error": 2.1404651717737977e-07
+          },
+          "cse": {
+            "finite_elements": 131841,
+            "nan_elements": 0,
+            "max_abs_error": 2.1404651717737977e-07
+          }
+        }
+      },
+      {
+        "shape": [
+          1024,
+          1536
+        ],
+        "latency": {
+          "baseline": {
+            "samples_us": [
+              5.8559998869895935,
+              5.59900002554059,
+              5.683999974280596,
+              5.640000104904175,
+              5.59299997985363,
+              5.663000047206879,
+              5.576999858021736,
+              5.572000052779913,
+              5.646000150591135,
+              5.603000055998564,
+              5.61199989169836,
+              5.6500001810491085,
+              5.638000089675188,
+              5.594999995082617,
+              5.640000104904175,
+              5.9090000577270985,
+              5.609999876469374,
+              5.613999906927347,
+              5.750999785959721,
+              5.594000220298767,
+              5.590999964624643,
+              5.638000089675188,
+              5.625000223517418,
+              5.640000104904175,
+              5.657999776303768,
+              5.58000011369586,
+              7.273999974131584,
+              5.807999987155199,
+              5.632999818772078,
+              5.613999906927347,
+              5.61199989169836,
+              5.652000196278095,
+              5.626999773085117,
+              5.665000062435865,
+              5.58699993416667,
+              5.58000011369586,
+              5.654999986290932,
+              5.58000011369586,
+              6.190999876707792,
+              5.657000001519918,
+              5.603000055998564,
+              5.619000177830458,
+              5.601999815553427,
+              5.671999882906675,
+              5.588000174611807,
+              5.636999849230051,
+              5.59999980032444,
+              5.588999949395657
+            ],
+            "median_us": 5.625999998301268
+          },
+          "cse": {
+            "samples_us": [
+              5.766000133007765,
+              5.663000047206879,
+              5.657000001519918,
+              5.621999967843294,
+              5.626999773085117,
+              5.665999837219715,
+              5.646000150591135,
+              5.6940000504255295,
+              5.619999952614307,
+              5.638000089675188,
+              5.71200018748641,
+              5.623999983072281,
+              5.750999785959721,
+              5.7069999165833,
+              5.6420001201331615,
+              5.669999867677689,
+              5.657000001519918,
+              6.320000160485506,
+              5.609999876469374,
+              5.696000065654516,
+              5.644999910145998,
+              5.652000196278095,
+              5.756000056862831,
+              5.623000208288431,
+              5.690999794751406,
+              5.723999813199043,
+              5.613999906927347,
+              5.675000138580799,
+              6.264000199735165,
+              5.830999929457903,
+              5.625999998301268,
+              5.756000056862831,
+              5.663000047206879,
+              5.636000074446201,
+              5.681000184267759,
+              5.626999773085117,
+              5.657999776303768,
+              5.789999850094318,
+              5.634999834001064,
+              5.652999971061945,
+              5.613999906927347,
+              5.688000004738569,
+              5.640000104904175,
+              5.677999928593636,
+              5.6409998796880245,
+              5.623000208288431,
+              5.683000199496746,
+              5.632000043988228
+            ],
+            "median_us": 5.657499888911843
+          }
+        },
+        "sample_orders": [
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ]
+        ],
+        "paired_ratio_vs_baseline": 1.0063222168765744,
+        "kernels": {
+          "baseline": {
+            "kernel": "pointwise_4ac40b781e69ce297945",
+            "source_sha256": "2dadf128d6c171aee198fb7af35f402a47d31b3d5071338d617bd8efef393833",
+            "ptx": "ptx/pointwise_4ac40b781e69ce297945-2048x4-a439ec1bbd38.ptx",
+            "ptx_sha256": "a439ec1bbd38b144b76b91c6892ea8a2d6f5affd2e5f5a8c7252fbaf3c4a863d",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 40,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_4ac40b781e69ce297945",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=2] = placeholder[target=L_left_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_left_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0
+              ],
+              "tensor_loads": 1,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0
+                ],
+                "loads": [
+                  0
+                ],
+                "result": 11,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 1,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 2,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 3
+                      },
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 6
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 8
+                      },
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 5
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      1024,
+                      1536
+                    ]
+                  ],
+                  "output_shape": [
+                    1024,
+                    1536
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    1024,
+                    1536
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 2048,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_4ac40b781e69ce297945": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_4ac40b781e69ce297945(x0, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 1536 + cols\n    valid = cols < 1536\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v2 = v0 - v1\n    v3 = libdevice.exp(v2)\n    v4 = tl.sum(tl.where(valid, v3, 0.0), axis=0)\n    v5 = tl.div_rn(v3, v4)\n    v6 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v7 = v0 - v6\n    v8 = libdevice.exp(v7)\n    v9 = tl.sum(tl.where(valid, v8, 0.0), axis=0)\n    v10 = tl.div_rn(v8, v9)\n    v11 = v5 + v10\n    tl.store(out + idx, v11, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_4ac40b781e69ce297945",
+              "grid": [
+                1024,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/same_input-1024x1536-baseline.json"
+          },
+          "cse": {
+            "kernel": "pointwise_d94a6dbdd5e964a1ed9d",
+            "source_sha256": "261b19648184baa9ff8561a437d4cbe87e21064e08f27d6e0b23bbd64adf1192",
+            "ptx": "ptx/pointwise_d94a6dbdd5e964a1ed9d-2048x4-2998e3f2fd6b.ptx",
+            "ptx_sha256": "2998e3f2fd6bb1bbc1485972fbc3623b384de0b70c3ba8ad3471ddb01580e930",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 40,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_d94a6dbdd5e964a1ed9d",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=2] = placeholder[target=L_left_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_left_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0
+              ],
+              "tensor_loads": 1,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0
+                ],
+                "loads": [
+                  0
+                ],
+                "result": 6,
+                "cse_eliminated": 1,
+                "instructions": [
+                  {
+                    "result": 1,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 2,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 3
+                      },
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 5
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      1024,
+                      1536
+                    ]
+                  ],
+                  "output_shape": [
+                    1024,
+                    1536
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    1024,
+                    1536
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 2048,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_d94a6dbdd5e964a1ed9d": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_d94a6dbdd5e964a1ed9d(x0, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 1536 + cols\n    valid = cols < 1536\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v2 = v0 - v1\n    v3 = libdevice.exp(v2)\n    v4 = tl.sum(tl.where(valid, v3, 0.0), axis=0)\n    v5 = tl.div_rn(v3, v4)\n    v6 = v5 + v5\n    tl.store(out + idx, v6, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_d94a6dbdd5e964a1ed9d",
+              "grid": [
+                1024,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/same_input-1024x1536-cse.json"
+          }
+        },
+        "errors_vs_fp64": {
+          "baseline": {
+            "finite_elements": 1572864,
+            "nan_elements": 0,
+            "max_abs_error": 4.1409185325136377e-07
+          },
+          "cse": {
+            "finite_elements": 1572864,
+            "nan_elements": 0,
+            "max_abs_error": 4.1409185325136377e-07
+          }
+        }
+      },
+      {
+        "shape": [
+          64,
+          4096
+        ],
+        "latency": {
+          "baseline": {
+            "samples_us": [
+              3.8139999378472567,
+              3.7700000684708357,
+              3.7010000087320805,
+              3.6959999706596136,
+              3.7690000608563423,
+              3.710000077262521,
+              3.717999905347824,
+              3.68200009688735,
+              3.773000091314316,
+              3.705000039190054,
+              3.7010000087320805,
+              3.829000052064657,
+              3.7189999129623175,
+              3.700000001117587,
+              3.7380000576376915,
+              3.742000088095665,
+              3.705000039190054,
+              3.665999975055456,
+              3.7249999586492777,
+              3.696999978274107,
+              3.702000016346574,
+              3.728999989107251,
+              3.700000001117587,
+              3.6929999478161335,
+              3.6780000664293766,
+              3.737000050023198,
+              3.6830001045018435,
+              3.674000035971403,
+              3.6869999021291733,
+              3.6700000055134296,
+              3.674000035971403,
+              4.157999996095896,
+              3.7169998977333307,
+              3.69199994020164,
+              3.728999989107251,
+              3.9820000529289246,
+              3.7189999129623175,
+              3.6899999249726534,
+              3.7559999618679285,
+              3.7299999967217445,
+              3.696999978274107,
+              3.727999981492758,
+              3.6800000816583633,
+              3.713000100106001,
+              3.67900007404387,
+              3.731000004336238,
+              3.6909999325871468,
+              3.6720000207424164
+            ],
+            "median_us": 3.705000039190054
+          },
+          "cse": {
+            "samples_us": [
+              3.785999957472086,
+              3.7819999270141125,
+              3.708000062033534,
+              4.139000084251165,
+              3.766000038012862,
+              3.7330000195652246,
+              3.7070000544190407,
+              3.754999954253435,
+              3.7249999586492777,
+              3.7150001153349876,
+              3.6959999706596136,
+              3.7559999618679285,
+              3.7169998977333307,
+              3.684000112116337,
+              3.7090000696480274,
+              3.700000001117587,
+              3.6909999325871468,
+              3.6730000283569098,
+              3.746999893337488,
+              3.7509999237954617,
+              3.6949999630451202,
+              3.720999928191304,
+              3.746999893337488,
+              3.6909999325871468,
+              3.7120000924915075,
+              3.777999896556139,
+              3.68599989451468,
+              3.6949999630451202,
+              3.7440001033246517,
+              3.7789999041706324,
+              9.448999539017677,
+              3.754999954253435,
+              3.7249999586492777,
+              3.710000077262521,
+              3.6849998869001865,
+              3.8880000356584787,
+              3.7169998977333307,
+              3.703000023961067,
+              3.773000091314316,
+              3.7249999586492777,
+              3.6899999249726534,
+              3.6869999021291733,
+              3.7430000957101583,
+              3.69199994020164,
+              3.7640000227838755,
+              3.7360000424087048,
+              3.7060000468045473,
+              3.6830001045018435
+            ],
+            "median_us": 3.7189999129623175
+          }
+        },
+        "sample_orders": [
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ]
+        ],
+        "paired_ratio_vs_baseline": 1.0016157642997525,
+        "kernels": {
+          "baseline": {
+            "kernel": "pointwise_34e1b49fcc2128f5858d",
+            "source_sha256": "c4ccfcb93f7cd13e8274ab8e913771ca95a8921ac5247b340d76c15387368d8b",
+            "ptx": "ptx/pointwise_34e1b49fcc2128f5858d-4096x4-1b6d0d08411e.ptx",
+            "ptx_sha256": "1b6d0d08411ebbbe008e5d9199c1da440a04697b4c837b03224f79a5aa2db7e1",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 56,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_34e1b49fcc2128f5858d",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=2] = placeholder[target=L_left_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_left_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0
+              ],
+              "tensor_loads": 1,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0
+                ],
+                "loads": [
+                  0
+                ],
+                "result": 11,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 1,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 2,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 3
+                      },
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 6
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 8
+                      },
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 5
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      64,
+                      4096
+                    ]
+                  ],
+                  "output_shape": [
+                    64,
+                    4096
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    64,
+                    4096
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 4096,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_34e1b49fcc2128f5858d": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_34e1b49fcc2128f5858d(x0, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 4096 + cols\n    valid = cols < 4096\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v2 = v0 - v1\n    v3 = libdevice.exp(v2)\n    v4 = tl.sum(tl.where(valid, v3, 0.0), axis=0)\n    v5 = tl.div_rn(v3, v4)\n    v6 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v7 = v0 - v6\n    v8 = libdevice.exp(v7)\n    v9 = tl.sum(tl.where(valid, v8, 0.0), axis=0)\n    v10 = tl.div_rn(v8, v9)\n    v11 = v5 + v10\n    tl.store(out + idx, v11, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_34e1b49fcc2128f5858d",
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/same_input-64x4096-baseline.json"
+          },
+          "cse": {
+            "kernel": "pointwise_abcb7bbd600aea98745e",
+            "source_sha256": "0dbf03cd0fff7aa6e817399bf0896395e41b0e297b33316326482713a6316c75",
+            "ptx": "ptx/pointwise_abcb7bbd600aea98745e-4096x4-e22544401d45.ptx",
+            "ptx_sha256": "e22544401d451b753e8dbe8ea07a6cf2256d0dbeb579e0277c338894142be982",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 56,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_abcb7bbd600aea98745e",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=2] = placeholder[target=L_left_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_left_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0
+              ],
+              "tensor_loads": 1,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0
+                ],
+                "loads": [
+                  0
+                ],
+                "result": 6,
+                "cse_eliminated": 1,
+                "instructions": [
+                  {
+                    "result": 1,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 2,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 3
+                      },
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 5
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      64,
+                      4096
+                    ]
+                  ],
+                  "output_shape": [
+                    64,
+                    4096
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    64,
+                    4096
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 4096,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_abcb7bbd600aea98745e": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_abcb7bbd600aea98745e(x0, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 4096 + cols\n    valid = cols < 4096\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v2 = v0 - v1\n    v3 = libdevice.exp(v2)\n    v4 = tl.sum(tl.where(valid, v3, 0.0), axis=0)\n    v5 = tl.div_rn(v3, v4)\n    v6 = v5 + v5\n    tl.store(out + idx, v6, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_abcb7bbd600aea98745e",
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/same_input-64x4096-cse.json"
+          }
+        },
+        "errors_vs_fp64": {
+          "baseline": {
+            "finite_elements": 262144,
+            "nan_elements": 0,
+            "max_abs_error": 1.1867254046116216e-07
+          },
+          "cse": {
+            "finite_elements": 262144,
+            "nan_elements": 0,
+            "max_abs_error": 1.1867254046116216e-07
+          }
+        }
+      }
+    ],
+    "distinct_inputs": [
+      {
+        "shape": [
+          257,
+          513
+        ],
+        "latency": {
+          "baseline": {
+            "samples_us": [
+              3.17199993878603,
+              3.0169999226927757,
+              3.0269999988377094,
+              3.025999991223216,
+              3.082999959588051,
+              3.005000064149499,
+              3.0010000336915255,
+              3.011999884620309,
+              3.080999944359064,
+              3.003000048920512,
+              2.9929999727755785,
+              3.000000026077032,
+              3.4920000471174717,
+              3.0269999988377094,
+              3.0139998998492956,
+              2.9909999575465918,
+              3.0070000793784857,
+              3.0139998998492956,
+              2.983999904245138,
+              3.011000109836459,
+              3.005000064149499,
+              3.04200011305511,
+              2.988999942317605,
+              3.002000041306019,
+              2.997000003233552,
+              3.071000101044774,
+              2.9980000108480453,
+              3.04200011305511,
+              2.9700000304728746,
+              3.5180000122636557,
+              2.9180001001805067,
+              2.939000027254224,
+              2.930999966338277,
+              2.9819998890161514,
+              2.933999989181757,
+              2.9279999434947968,
+              2.947000088170171,
+              2.9360000044107437,
+              2.9879999347031116,
+              2.9430000577121973,
+              2.9150000773370266,
+              2.919000107795,
+              2.9770000837743282,
+              2.9959999956190586,
+              2.9349999967962503,
+              2.9249999206513166,
+              3.3499998971819878,
+              2.9780000913888216
+            ],
+            "median_us": 2.9990000184625387
+          },
+          "cse": {
+            "samples_us": [
+              3.111999947577715,
+              3.03900009021163,
+              3.0219999607652426,
+              3.019999945536256,
+              3.074999898672104,
+              3.010000102221966,
+              3.000000026077032,
+              2.985999919474125,
+              3.0670000705868006,
+              3.011000109836459,
+              3.022999968379736,
+              2.9959999956190586,
+              3.0410001054406166,
+              3.080999944359064,
+              3.0010000336915255,
+              3.000000026077032,
+              3.060000017285347,
+              3.063000040128827,
+              3.0060000717639923,
+              3.005000064149499,
+              3.0700000934302807,
+              3.43300006352365,
+              3.020999953150749,
+              2.991999965161085,
+              2.9949999880045652,
+              3.0620000325143337,
+              3.002000041306019,
+              3.083999967202544,
+              2.9140000697225332,
+              2.985999919474125,
+              2.951999893411994,
+              2.9360000044107437,
+              2.9239999130368233,
+              2.9180001001805067,
+              2.9750000685453415,
+              2.930999966338277,
+              2.959999954327941,
+              2.9200001154094934,
+              2.9619999695569277,
+              2.92899995110929,
+              2.9200001154094934,
+              2.9249999206513166,
+              2.92299990542233,
+              2.947000088170171,
+              2.930999966338277,
+              2.945000072941184,
+              2.942000050097704,
+              3.0590000096708536
+            ],
+            "median_us": 3.000000026077032
+          }
+        },
+        "sample_orders": [
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ]
+        ],
+        "paired_ratio_vs_baseline": 0.9991559488983038,
+        "kernels": {
+          "baseline": {
+            "kernel": "pointwise_534ef71d5318c2d08378",
+            "source_sha256": "7b76117e5797f93bc686e894cc2e3bd95dc60bcbe2462da3d87e05e04f8e0e2a",
+            "ptx": "ptx/pointwise_534ef71d5318c2d08378-1024x4-e9a1f5d7a5cd.ptx",
+            "ptx_sha256": "e9a1f5d7a5cd8453321684cda11838ab8316cb7a3f5e2468a0eb90b5505dcd4c",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 32,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_534ef71d5318c2d08378",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=1] = placeholder[target=L_left_]\n    %l_right_ : torch.Tensor [num_users=1] = placeholder[target=L_right_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_right_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0,
+                1
+              ],
+              "tensor_loads": 2,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0,
+                  1
+                ],
+                "loads": [
+                  0,
+                  1
+                ],
+                "result": 12,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 2,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 4
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 1
+                      },
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 9
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  },
+                  {
+                    "result": 12,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 6
+                      },
+                      {
+                        "value": 11
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      257,
+                      513
+                    ],
+                    [
+                      257,
+                      513
+                    ]
+                  ],
+                  "output_shape": [
+                    257,
+                    513
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    257,
+                    513
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 1024,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_534ef71d5318c2d08378": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_534ef71d5318c2d08378(x0, x1, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 513 + cols\n    valid = cols < 513\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.load(x1 + idx, valid, other=0.0)\n    v2 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v3 = v0 - v2\n    v4 = libdevice.exp(v3)\n    v5 = tl.sum(tl.where(valid, v4, 0.0), axis=0)\n    v6 = tl.div_rn(v4, v5)\n    v7 = tl.reduce(tl.where(valid, v1, -float('inf')), 0, _maximum_with_nan)\n    v8 = v1 - v7\n    v9 = libdevice.exp(v8)\n    v10 = tl.sum(tl.where(valid, v9, 0.0), axis=0)\n    v11 = tl.div_rn(v9, v10)\n    v12 = v6 + v11\n    tl.store(out + idx, v12, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_534ef71d5318c2d08378",
+              "grid": [
+                257,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/distinct_inputs-257x513-baseline.json"
+          },
+          "cse": {
+            "kernel": "pointwise_534ef71d5318c2d08378",
+            "source_sha256": "7b76117e5797f93bc686e894cc2e3bd95dc60bcbe2462da3d87e05e04f8e0e2a",
+            "ptx": "ptx/pointwise_534ef71d5318c2d08378-1024x4-e9a1f5d7a5cd.ptx",
+            "ptx_sha256": "e9a1f5d7a5cd8453321684cda11838ab8316cb7a3f5e2468a0eb90b5505dcd4c",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 32,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_534ef71d5318c2d08378",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=1] = placeholder[target=L_left_]\n    %l_right_ : torch.Tensor [num_users=1] = placeholder[target=L_right_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_right_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0,
+                1
+              ],
+              "tensor_loads": 2,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0,
+                  1
+                ],
+                "loads": [
+                  0,
+                  1
+                ],
+                "result": 12,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 2,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 4
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 1
+                      },
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 9
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  },
+                  {
+                    "result": 12,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 6
+                      },
+                      {
+                        "value": 11
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      257,
+                      513
+                    ],
+                    [
+                      257,
+                      513
+                    ]
+                  ],
+                  "output_shape": [
+                    257,
+                    513
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    257,
+                    513
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 1024,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_534ef71d5318c2d08378": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_534ef71d5318c2d08378(x0, x1, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 513 + cols\n    valid = cols < 513\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.load(x1 + idx, valid, other=0.0)\n    v2 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v3 = v0 - v2\n    v4 = libdevice.exp(v3)\n    v5 = tl.sum(tl.where(valid, v4, 0.0), axis=0)\n    v6 = tl.div_rn(v4, v5)\n    v7 = tl.reduce(tl.where(valid, v1, -float('inf')), 0, _maximum_with_nan)\n    v8 = v1 - v7\n    v9 = libdevice.exp(v8)\n    v10 = tl.sum(tl.where(valid, v9, 0.0), axis=0)\n    v11 = tl.div_rn(v9, v10)\n    v12 = v6 + v11\n    tl.store(out + idx, v12, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_534ef71d5318c2d08378",
+              "grid": [
+                257,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/distinct_inputs-257x513-cse.json"
+          }
+        },
+        "errors_vs_fp64": {
+          "baseline": {
+            "finite_elements": 131841,
+            "nan_elements": 0,
+            "max_abs_error": 1.7576106792205337e-07
+          },
+          "cse": {
+            "finite_elements": 131841,
+            "nan_elements": 0,
+            "max_abs_error": 1.7576106792205337e-07
+          }
+        }
+      },
+      {
+        "shape": [
+          1024,
+          1536
+        ],
+        "latency": {
+          "baseline": {
+            "samples_us": [
+              7.09300022572279,
+              7.034999784082174,
+              6.955999881029129,
+              6.978999823331833,
+              6.9690002128481865,
+              6.907999981194735,
+              6.938999984413385,
+              7.313999813050032,
+              6.86000008136034,
+              7.122000213712454,
+              6.988999899476767,
+              6.912999786436558,
+              7.0130000822246075,
+              6.976999808102846,
+              6.943999789655209,
+              6.951000075787306,
+              7.023999933153391,
+              6.945999804884195,
+              6.845000199973583,
+              6.881000008434057,
+              6.891000084578991,
+              6.889999844133854,
+              6.852000020444393,
+              6.8709999322891235,
+              6.914000026881695,
+              6.922000087797642,
+              6.912999786436558,
+              6.903000175952911,
+              6.899999920278788,
+              6.862999871373177,
+              6.862999871373177,
+              6.8789999932050705,
+              6.930999923497438,
+              6.934999953955412,
+              6.99200015515089,
+              6.976000033318996,
+              7.01199984177947,
+              6.87999976798892,
+              6.876999977976084,
+              6.833000108599663,
+              7.3990002274513245,
+              6.858000066131353,
+              6.9519998505711555,
+              6.864999886602163,
+              6.936000194400549,
+              6.837999913841486,
+              6.930999923497438,
+              6.84700021520257
+            ],
+            "median_us": 6.92650000564754
+          },
+          "cse": {
+            "samples_us": [
+              6.976999808102846,
+              7.104000076651573,
+              6.941999774426222,
+              6.949000060558319,
+              7.002000231295824,
+              6.893000099807978,
+              6.825000047683716,
+              6.918999832123518,
+              6.858999840915203,
+              6.829999852925539,
+              6.996000185608864,
+              7.0050000213086605,
+              6.941999774426222,
+              6.971000228077173,
+              6.920000072568655,
+              7.145999930799007,
+              6.87999976798892,
+              6.881999783217907,
+              6.858999840915203,
+              7.443000096827745,
+              6.8350001238286495,
+              6.889999844133854,
+              6.903000175952911,
+              6.901999935507774,
+              6.87999976798892,
+              6.831999868154526,
+              6.936000194400549,
+              6.864000111818314,
+              6.825000047683716,
+              6.872000172734261,
+              6.928999908268452,
+              6.88599981367588,
+              6.845999974757433,
+              6.909000221639872,
+              7.040000054985285,
+              6.9229998625814915,
+              6.941999774426222,
+              7.015999872237444,
+              6.926999893039465,
+              6.829999852925539,
+              6.864000111818314,
+              6.889000069350004,
+              6.881999783217907,
+              6.8709999322891235,
+              6.883000023663044,
+              6.800000090152025,
+              6.940000224858522,
+              6.84700021520257
+            ],
+            "median_us": 6.897500017657876
+          }
+        },
+        "sample_orders": [
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ]
+        ],
+        "paired_ratio_vs_baseline": 0.9985637126970386,
+        "kernels": {
+          "baseline": {
+            "kernel": "pointwise_d2a78a07e9c40f308ff0",
+            "source_sha256": "eb48328bde5a3f575d4fbe190c3af291cec9b2a0a66c9ffb8a2c59facfd1a3c7",
+            "ptx": "ptx/pointwise_d2a78a07e9c40f308ff0-2048x4-a609fda460db.ptx",
+            "ptx_sha256": "a609fda460db3cfc54c3177802499c0414317207b42a78b32c05c930670c8119",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 48,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_d2a78a07e9c40f308ff0",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=1] = placeholder[target=L_left_]\n    %l_right_ : torch.Tensor [num_users=1] = placeholder[target=L_right_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_right_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0,
+                1
+              ],
+              "tensor_loads": 2,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0,
+                  1
+                ],
+                "loads": [
+                  0,
+                  1
+                ],
+                "result": 12,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 2,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 4
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 1
+                      },
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 9
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  },
+                  {
+                    "result": 12,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 6
+                      },
+                      {
+                        "value": 11
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      1024,
+                      1536
+                    ],
+                    [
+                      1024,
+                      1536
+                    ]
+                  ],
+                  "output_shape": [
+                    1024,
+                    1536
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    1024,
+                    1536
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 2048,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_d2a78a07e9c40f308ff0": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_d2a78a07e9c40f308ff0(x0, x1, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 1536 + cols\n    valid = cols < 1536\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.load(x1 + idx, valid, other=0.0)\n    v2 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v3 = v0 - v2\n    v4 = libdevice.exp(v3)\n    v5 = tl.sum(tl.where(valid, v4, 0.0), axis=0)\n    v6 = tl.div_rn(v4, v5)\n    v7 = tl.reduce(tl.where(valid, v1, -float('inf')), 0, _maximum_with_nan)\n    v8 = v1 - v7\n    v9 = libdevice.exp(v8)\n    v10 = tl.sum(tl.where(valid, v9, 0.0), axis=0)\n    v11 = tl.div_rn(v9, v10)\n    v12 = v6 + v11\n    tl.store(out + idx, v12, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_d2a78a07e9c40f308ff0",
+              "grid": [
+                1024,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/distinct_inputs-1024x1536-baseline.json"
+          },
+          "cse": {
+            "kernel": "pointwise_d2a78a07e9c40f308ff0",
+            "source_sha256": "eb48328bde5a3f575d4fbe190c3af291cec9b2a0a66c9ffb8a2c59facfd1a3c7",
+            "ptx": "ptx/pointwise_d2a78a07e9c40f308ff0-2048x4-a609fda460db.ptx",
+            "ptx_sha256": "a609fda460db3cfc54c3177802499c0414317207b42a78b32c05c930670c8119",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 48,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_d2a78a07e9c40f308ff0",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=1] = placeholder[target=L_left_]\n    %l_right_ : torch.Tensor [num_users=1] = placeholder[target=L_right_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_right_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0,
+                1
+              ],
+              "tensor_loads": 2,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0,
+                  1
+                ],
+                "loads": [
+                  0,
+                  1
+                ],
+                "result": 12,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 2,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 4
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 1
+                      },
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 9
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  },
+                  {
+                    "result": 12,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 6
+                      },
+                      {
+                        "value": 11
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      1024,
+                      1536
+                    ],
+                    [
+                      1024,
+                      1536
+                    ]
+                  ],
+                  "output_shape": [
+                    1024,
+                    1536
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    1024,
+                    1536
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 2048,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_d2a78a07e9c40f308ff0": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_d2a78a07e9c40f308ff0(x0, x1, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 1536 + cols\n    valid = cols < 1536\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.load(x1 + idx, valid, other=0.0)\n    v2 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v3 = v0 - v2\n    v4 = libdevice.exp(v3)\n    v5 = tl.sum(tl.where(valid, v4, 0.0), axis=0)\n    v6 = tl.div_rn(v4, v5)\n    v7 = tl.reduce(tl.where(valid, v1, -float('inf')), 0, _maximum_with_nan)\n    v8 = v1 - v7\n    v9 = libdevice.exp(v8)\n    v10 = tl.sum(tl.where(valid, v9, 0.0), axis=0)\n    v11 = tl.div_rn(v9, v10)\n    v12 = v6 + v11\n    tl.store(out + idx, v12, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_d2a78a07e9c40f308ff0",
+              "grid": [
+                1024,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/distinct_inputs-1024x1536-cse.json"
+          }
+        },
+        "errors_vs_fp64": {
+          "baseline": {
+            "finite_elements": 1572864,
+            "nan_elements": 0,
+            "max_abs_error": 2.1946328654376401e-07
+          },
+          "cse": {
+            "finite_elements": 1572864,
+            "nan_elements": 0,
+            "max_abs_error": 2.1946328654376401e-07
+          }
+        }
+      },
+      {
+        "shape": [
+          64,
+          4096
+        ],
+        "latency": {
+          "baseline": {
+            "samples_us": [
+              5.183999892324209,
+              4.993999842554331,
+              5.619999952614307,
+              4.999000113457441,
+              4.995999857783318,
+              5.051000043749809,
+              4.978000186383724,
+              4.999999888241291,
+              5.049999803304672,
+              4.966000095009804,
+              5.032000131905079,
+              5.030999891459942,
+              4.978000186383724,
+              5.024000070989132,
+              4.976999945938587,
+              4.9749999307096004,
+              5.493999924510717,
+              4.991999827325344,
+              5.038000177592039,
+              5.053000058978796,
+              4.987000022083521,
+              5.493000149726868,
+              4.972000140696764,
+              5.001000128686428,
+              5.028000101447105,
+              4.991999827325344,
+              5.464000161737204,
+              5.067999940365553,
+              4.964999854564667,
+              5.022999830543995,
+              4.976999945938587,
+              4.985000006854534,
+              5.483999848365784,
+              4.991000052541494,
+              4.964999854564667,
+              5.030999891459942,
+              5.001000128686428,
+              5.032000131905079,
+              4.9749999307096004,
+              4.9749999307096004,
+              4.982000216841698,
+              4.974000155925751,
+              4.9749999307096004,
+              5.028999876230955,
+              4.980000201612711,
+              4.96299983933568,
+              5.0039999186992645,
+              4.980000201612711
+            ],
+            "median_us": 4.9974999856203794
+          },
+          "cse": {
+            "samples_us": [
+              5.053000058978796,
+              5.014999769628048,
+              4.993999842554331,
+              5.003000143915415,
+              4.991000052541494,
+              5.055000074207783,
+              4.991999827325344,
+              5.524999927729368,
+              5.001999903470278,
+              5.009000189602375,
+              4.989000037312508,
+              4.96899988502264,
+              4.978999961167574,
+              5.0130002200603485,
+              4.999000113457441,
+              4.980000201612711,
+              4.999000113457441,
+              4.991000052541494,
+              4.974000155925751,
+              4.980999976396561,
+              4.972000140696764,
+              4.970999900251627,
+              4.991000052541494,
+              4.985999781638384,
+              5.024999845772982,
+              5.0050001591444016,
+              4.987000022083521,
+              4.991000052541494,
+              4.972999915480614,
+              4.989000037312508,
+              5.026999861001968,
+              4.980999976396561,
+              5.162999965250492,
+              4.972000140696764,
+              4.9680001102387905,
+              5.028000101447105,
+              4.970000125467777,
+              4.982999991625547,
+              5.034999921917915,
+              4.9680001102387905,
+              5.049999803304672,
+              5.009000189602375,
+              4.984000232070684,
+              5.030000116676092,
+              4.9680001102387905,
+              4.985000006854534,
+              5.458999890834093,
+              4.9760001711547375
+            ],
+            "median_us": 4.991000052541494
+          }
+        },
+        "sample_orders": [
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "baseline",
+            "cse"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "cse",
+            "baseline"
+          ],
+          [
+            "baseline",
+            "cse"
+          ]
+        ],
+        "paired_ratio_vs_baseline": 0.9993004385601358,
+        "kernels": {
+          "baseline": {
+            "kernel": "pointwise_edaf24e4e125b4a846f9",
+            "source_sha256": "462d056d336b965ef6842a977a7615b0d1a60858f0d72d9b62e16eea1dc0f910",
+            "ptx": "ptx/pointwise_edaf24e4e125b4a846f9-4096x4-3b2aee14f273.ptx",
+            "ptx_sha256": "3b2aee14f273df90e5a4f53c665cbf9f0b33f3cfe8bc45c53adf622c2d10aaf9",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 96,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_edaf24e4e125b4a846f9",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=1] = placeholder[target=L_left_]\n    %l_right_ : torch.Tensor [num_users=1] = placeholder[target=L_right_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_right_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0,
+                1
+              ],
+              "tensor_loads": 2,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0,
+                  1
+                ],
+                "loads": [
+                  0,
+                  1
+                ],
+                "result": 12,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 2,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 4
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 1
+                      },
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 9
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  },
+                  {
+                    "result": 12,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 6
+                      },
+                      {
+                        "value": 11
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      64,
+                      4096
+                    ],
+                    [
+                      64,
+                      4096
+                    ]
+                  ],
+                  "output_shape": [
+                    64,
+                    4096
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    64,
+                    4096
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 4096,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_edaf24e4e125b4a846f9": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_edaf24e4e125b4a846f9(x0, x1, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 4096 + cols\n    valid = cols < 4096\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.load(x1 + idx, valid, other=0.0)\n    v2 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v3 = v0 - v2\n    v4 = libdevice.exp(v3)\n    v5 = tl.sum(tl.where(valid, v4, 0.0), axis=0)\n    v6 = tl.div_rn(v4, v5)\n    v7 = tl.reduce(tl.where(valid, v1, -float('inf')), 0, _maximum_with_nan)\n    v8 = v1 - v7\n    v9 = libdevice.exp(v8)\n    v10 = tl.sum(tl.where(valid, v9, 0.0), axis=0)\n    v11 = tl.div_rn(v9, v10)\n    v12 = v6 + v11\n    tl.store(out + idx, v12, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_edaf24e4e125b4a846f9",
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/distinct_inputs-64x4096-baseline.json"
+          },
+          "cse": {
+            "kernel": "pointwise_edaf24e4e125b4a846f9",
+            "source_sha256": "462d056d336b965ef6842a977a7615b0d1a60858f0d72d9b62e16eea1dc0f910",
+            "ptx": "ptx/pointwise_edaf24e4e125b4a846f9-4096x4-3b2aee14f273.ptx",
+            "ptx_sha256": "3b2aee14f273df90e5a4f53c665cbf9f0b33f3cfe8bc45c53adf622c2d10aaf9",
+            "ptx_target": ".target sm_89",
+            "registers_per_thread": 96,
+            "spills": 0,
+            "shared_memory_bytes": 16,
+            "decision": {
+              "accepted": true,
+              "name": "pointwise_edaf24e4e125b4a846f9",
+              "fx": "graph():\n    %l_left_ : torch.Tensor [num_users=1] = placeholder[target=L_left_]\n    %l_right_ : torch.Tensor [num_users=1] = placeholder[target=L_right_]\n    %softmax : [num_users=1] = call_function[target=torch.softmax](args = (%l_left_, -1), kwargs = {})\n    %softmax_1 : [num_users=1] = call_method[target=softmax](args = (%l_right_,), kwargs = {dim: 1})\n    %add : [num_users=1] = call_function[target=operator.add](args = (%softmax, %softmax_1), kwargs = {})\n    return (add,)",
+              "input_positions": [
+                0,
+                1
+              ],
+              "tensor_loads": 2,
+              "tensor_stores": 1,
+              "operations": [
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "row_amax",
+                "sub",
+                "exp",
+                "row_sum",
+                "div",
+                "add"
+              ],
+              "value_ir": {
+                "input_positions": [
+                  0,
+                  1
+                ],
+                "loads": [
+                  0,
+                  1
+                ],
+                "result": 12,
+                "cse_eliminated": 0,
+                "instructions": [
+                  {
+                    "result": 2,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "result": 3,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 0
+                      },
+                      {
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "result": 4,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 3
+                      }
+                    ]
+                  },
+                  {
+                    "result": 5,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 4
+                      }
+                    ]
+                  },
+                  {
+                    "result": 6,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 4
+                      },
+                      {
+                        "value": 5
+                      }
+                    ]
+                  },
+                  {
+                    "result": 7,
+                    "opcode": "row_amax",
+                    "operands": [
+                      {
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "result": 8,
+                    "opcode": "sub",
+                    "operands": [
+                      {
+                        "value": 1
+                      },
+                      {
+                        "value": 7
+                      }
+                    ]
+                  },
+                  {
+                    "result": 9,
+                    "opcode": "exp",
+                    "operands": [
+                      {
+                        "value": 8
+                      }
+                    ]
+                  },
+                  {
+                    "result": 10,
+                    "opcode": "row_sum",
+                    "operands": [
+                      {
+                        "value": 9
+                      }
+                    ]
+                  },
+                  {
+                    "result": 11,
+                    "opcode": "div",
+                    "operands": [
+                      {
+                        "value": 9
+                      },
+                      {
+                        "value": 10
+                      }
+                    ]
+                  },
+                  {
+                    "result": 12,
+                    "opcode": "add",
+                    "operands": [
+                      {
+                        "value": 6
+                      },
+                      {
+                        "value": 11
+                      }
+                    ]
+                  }
+                ],
+                "static_layout": {
+                  "input_shapes": [
+                    [
+                      64,
+                      4096
+                    ],
+                    [
+                      64,
+                      4096
+                    ]
+                  ],
+                  "output_shape": [
+                    64,
+                    4096
+                  ]
+                },
+                "row_program": {
+                  "axis": -1,
+                  "result_shape": [
+                    64,
+                    4096
+                  ]
+                }
+              },
+              "schedule": {
+                "block": 4096,
+                "num_warps": 4,
+                "specialized_row_width": true
+              }
+            },
+            "sources": {
+              "pointwise_edaf24e4e125b4a846f9": "@triton.jit(do_not_specialize=['n'])\ndef pointwise_edaf24e4e125b4a846f9(x0, x1, out, n, BLOCK: tl.constexpr):\n    row = tl.program_id(0)\n    cols = tl.arange(0, BLOCK)\n    idx = row * 4096 + cols\n    valid = cols < 4096\n    v0 = tl.load(x0 + idx, valid, other=0.0)\n    v1 = tl.load(x1 + idx, valid, other=0.0)\n    v2 = tl.reduce(tl.where(valid, v0, -float('inf')), 0, _maximum_with_nan)\n    v3 = v0 - v2\n    v4 = libdevice.exp(v3)\n    v5 = tl.sum(tl.where(valid, v4, 0.0), axis=0)\n    v6 = tl.div_rn(v4, v5)\n    v7 = tl.reduce(tl.where(valid, v1, -float('inf')), 0, _maximum_with_nan)\n    v8 = v1 - v7\n    v9 = libdevice.exp(v8)\n    v10 = tl.sum(tl.where(valid, v9, 0.0), axis=0)\n    v11 = tl.div_rn(v9, v10)\n    v12 = v6 + v11\n    tl.store(out + idx, v12, valid)\n"
+            },
+            "actual_launch": {
+              "kernel": "pointwise_edaf24e4e125b4a846f9",
+              "grid": [
+                64,
+                1,
+                1
+              ],
+              "threads": [
+                128,
+                1,
+                1
+              ]
+            },
+            "trace": "traces/distinct_inputs-64x4096-cse.json"
+          }
+        },
+        "errors_vs_fp64": {
+          "baseline": {
+            "finite_elements": 262144,
+            "nan_elements": 0,
+            "max_abs_error": 5.30279045118931e-08
+          },
+          "cse": {
+            "finite_elements": 262144,
+            "nan_elements": 0,
+            "max_abs_error": 5.30279045118931e-08
+          }
+        }
+      }
+    ]
+  }
+}
