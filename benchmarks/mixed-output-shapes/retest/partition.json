@@ -1,6 +1,5 @@
 {
   "gpu": "NVIDIA L40",
-  "gpu_uuid": "0374d80a-97fc-9fd5-0d6b-95079a02f25c",
   "torch": "2.14.1+cu130",
   "cases": {
     "around_matmul": {

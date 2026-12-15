@@ -18,11 +18,9 @@
       "sharedMemPerMultiprocessor": 102400
     }
   ],
-  "trace_id": "BF97805B0F054BBAB89029AA9B8ABC6E",
   "cuda_driver_version": 13000,
   "cuda_runtime_version": 13000,
   "cupti_version": 130001,
-  "host_name": "ubuntu",
   "displayTimeUnit": "ms",
   "baseTimeNanoseconds": 1790857026000000000,
   "traceEvents": [
@@ -823,6 +821,5 @@
       "tid": "",
       "ts": 5244571131501.507
     }
-  ],
-  "traceName": "runs/softmax-cse-ablation.mjXSDc/3983/traces/same_input-64x4096-cse.json"
+  ]
 }

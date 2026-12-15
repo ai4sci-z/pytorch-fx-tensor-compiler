@@ -1,6 +1,7 @@
 """Validate curated measurements and their raw-trace references."""
 
 from pathlib import Path
+import hashlib
 import json
 import re
 
@@ -28,6 +29,15 @@ def check_references(path, obj):
             target = (path.parent / trace).resolve()
             if not target.is_relative_to(BENCHMARKS.resolve()) or not target.is_file():
                 raise ValueError(f"missing trace referenced by {path.relative_to(ROOT)}: {trace}")
+        ptx = obj.get("ptx")
+        ptx_digest = obj.get("ptx_sha256")
+        if ptx:
+            target = (path.parent / ptx).resolve()
+            if not target.is_relative_to(BENCHMARKS.resolve()) or not target.is_file():
+                raise ValueError(f"missing PTX referenced by {path.relative_to(ROOT)}: {ptx}")
+            actual = hashlib.sha256(target.read_bytes()).hexdigest()
+            if not ptx_digest or actual != ptx_digest:
+                raise ValueError(f"PTX digest mismatch for {path.relative_to(ROOT)}: {ptx}")
         for value in obj.values():
             check_references(path, value)
     elif isinstance(obj, list):

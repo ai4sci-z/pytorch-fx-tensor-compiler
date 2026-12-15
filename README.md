@@ -1,70 +1,70 @@
 # PyTorch FX Tensor Compiler
 
-An experimental compiler backend for PyTorch tensor graphs. It analyzes FX graphs, partitions eligible regions, applies value-level optimizations, and generates Triton kernels. Mixed graphs continue through TorchInductor. A separate FX rewrite path targets selected Qwen decode attention graphs.
+A small AI compiler backend for `torch.compile` that lowers PyTorch FX graphs to Triton kernels. It partitions mixed graphs, optimizes tensor expressions in a value IR, and generates CUDA kernels for supported regions. TorchInductor compiles the surrounding graph.
 
-The implementation and benchmark artifacts are organized around three areas:
+## Compiler
 
-- **Graph partitioning and code generation** — discovers eligible pure regions, tracks live outputs, represents tensor expressions as a value IR, eliminates common subexpressions and dead values, and emits Triton source for pointwise and reduction programs.
-- **Tensor layouts and scheduling** — handles broadcasting, mixed-rank outputs, row reductions, tail masks, and multiple rows per Triton program.
-- **Decode graph rewrites** — recognizes guarded Qwen attention patterns and dispatches to grouped SDPA or a split-KV Triton implementation.
+| Stage | Implementation |
+| --- | --- |
+| FX partitioning | Find dependency-connected regions, identify live outputs, and preserve effects and view semantics across region boundaries. [Partitioner](pointwise_partition.py) |
+| Value optimization and code generation | Eliminate common subexpressions and dead computations. Generate Triton indexing, masks, and stores for broadcasting, strided layouts, and mixed-shape outputs. [Code generator](pointwise_codegen.py) |
+| Reduction scheduling | Lower stable softmax and other row reductions. Choose how many rows a Triton program handles and mask incomplete tiles. [Row benchmark](bench_row_tile.py) |
+| Model-specific lowering | Match guarded Qwen decode graphs and select grouped SDPA or a two-stage Split-KV attention kernel. [FX rewrite](qwen_grouped_attention.py) · [Split-KV kernel](qwen_split_attention.py) |
 
-## Repository layout
+[Compiler design](docs/design.md)
 
-- **pointwise_partition.py** extracts supported regions from mixed FX graphs.
-- **pointwise_codegen.py** analyzes tensor expressions and emits Triton source.
-- **qwen_grouped_attention.py** matches and rewrites eligible decode attention nodes.
-- **qwen_split_attention.py** implements partial-attention kernels and stable merging.
-- Test, benchmark, and validation scripts check correctness, record experiments, and validate archived results offline.
-- `benchmarks/` contains selected JSON measurements from the runs described below.
+## Quick start
 
-## Recorded experiments
-
-The selected JSON files retain measured samples, benchmark configuration, compiler metadata, and correctness checks. Device UUID fields have been removed.
-
-On an NVIDIA L40, mixed-output graph experiments covered two graphs, four shapes, and two rounds of paired CUDA Graph replay. The generated path reduced the profiled launch count from two kernels to one across the measured cases. The paired latency change below is calculated from each interleaved sample pair, then summarized by its median; reduction relative to Inductor ranged from **12.64% to 40.58%**.
-
-For three reduction graphs at the held-out shape 4093 by 127, four-row programs reduced paired median replay latency relative to Inductor by **7.18% to 25.94%** across two recorded runs. The complete paired samples and profiling traces are in `benchmarks/row-tile/`.
-
-For Qwen2.5-1.5B-Instruct BF16 decode at batch size one, an 8192-token prompt, and 64 generated tokens, six runs measured median TPOT of **17.206 ms/token** for Inductor and **5.022 ms/token** for the Split-KV path. Both paths used the same Inductor prefill and decode CUDA Graph replay. The greedy output token sequences matched. Grouped SDPA without Split-KV is included as a separate comparison. Teacher-forced logits had small BF16 numerical differences, so the correctness statement here is about greedy token sequence agreement.
-
-Softmax common-subexpression experiments and their replay samples, PTX, and generator sources are included in `benchmarks/softmax-cse/`.
-
-These measurements apply to the recorded L40 setup and input shapes. They do not predict performance for other devices or workloads.
-
-The project overview is in `docs/design.md`. The replay protocol and metric definitions are in `docs/benchmarks.md`.
-
-## Reproduction
-
-The recorded environment used Python 3.10.12, PyTorch 2.14.1 with CUDA 13.0, Triton 3.8.0, Transformers 5.20.2, and NVIDIA driver 580.95.05.
-
-Create an environment and install the pinned dependencies:
+Use Linux with a CUDA-capable NVIDIA GPU. The reference runs used Python 3.10.12, PyTorch 2.14.1 + CUDA 13.0, Triton 3.8.0, and driver 580.95.05.
 
 ```bash
 python3.10 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lock.txt
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
 ```
 
-Run focused test entry points with a compatible installation:
+Pass a backend instance to `torch.compile`.
+
+```python
+import torch
+
+from pointwise_partition import PointwisePartitionBackend
+
+def f(x, bias):
+    offset = bias + 1.0
+    return offset, (x + offset).relu()
+
+compiled = torch.compile(
+    f,
+    backend=PointwisePartitionBackend(
+        static_broadcast=True, multi_output=True, mixed_output_shapes=True,
+    ),
+    fullgraph=True,
+    dynamic=False,
+)
+x = torch.randn((256, 128), device="cuda")
+bias = torch.randn(128, device="cuda")
+expected = f(x, bias)
+torch.testing.assert_close(compiled(x, bias), expected)
+```
+
+Run the CUDA correctness checks and collect local benchmark samples.
 
 ```bash
-.venv/bin/python test_pointwise_partition.py
-.venv/bin/python test_row_program.py
-.venv/bin/python test_qwen_attention_lowering.py
+python test_row_program.py
+python test_qwen_attention_lowering.py
+python test_pointwise_partition.py --benchmark-mixed-output-shapes --out runs/mixed/partition.json
+python bench_row_tile.py --seed 5561 --out runs/row-tile/row_tile.json
 ```
 
-GPU benchmarks and model runs require a compatible NVIDIA GPU and CUDA driver. The Qwen end-to-end experiment uses the fixed public checkpoint revision configured by the run script. Direct generated outputs to a local runs directory.
+## Single-GPU results
 
-## Result validation
+| Workload on NVIDIA L40 | Result relative to TorchInductor |
+| --- | --- |
+| Two mixed-output broadcast graphs, four shapes, two runs | **2 → 1** kernel launches per call and **12.64–40.58%** lower paired median CUDA Graph replay latency. [Samples](benchmarks/mixed-output-shapes/) |
+| Three reduction graphs at the held-out shape `4093 × 127` | Four-row scheduling reduced paired median replay latency by **7.18–25.94%** across two seeds. [Samples and PTX](benchmarks/row-tile/) |
+| Qwen2.5-1.5B-Instruct BF16, batch 1, 8192 prompt tokens, 64 generated tokens | Median time per output token moved from **17.206 to 5.022 ms** across six runs with shared Inductor prefill and decode CUDA Graph replay. All 28 layers matched the rewrite and the greedy token sequence agreed with Inductor. [Samples](benchmarks/qwen-split-kv.json) |
 
-verify_results.py recomputes checks from archived benchmark records without needing the original GPU for supported offline checks. For example:
+The Softmax ablation tracks generated reductions, register counts, and replay latency with shared and distinct inputs. [Ablation](benchmarks/softmax-cse/)
 
-```bash
-.venv/bin/python verify_results.py --reduction-cse-ablation \
-  --results path/to/reduction-cse-ablation
-```
-
-Full GPU correctness and performance checks require hardware and software versions compatible with the recorded run.
-
-## Scope
-
-This repository contains experimental compiler and kernel code for the graph patterns and shapes covered by its tests and measurements. Unsupported graph regions use the configured PyTorch fallback path.
+[Reproduction commands and measurement protocol](docs/benchmarks.md)

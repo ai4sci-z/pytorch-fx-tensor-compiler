@@ -18,11 +18,9 @@
       "sharedMemPerMultiprocessor": 102400
     }
   ],
-  "trace_id": "0BFCA11BEA3341F48280747AB73A99BF",
   "cuda_driver_version": 13000,
   "cuda_runtime_version": 13000,
   "cupti_version": 130001,
-  "host_name": "ubuntu",
   "displayTimeUnit": "ms",
   "baseTimeNanoseconds": 1790857026000000000,
   "traceEvents": [
@@ -823,6 +821,5 @@
       "tid": "",
       "ts": 5244993950723.911
     }
-  ],
-  "traceName": "runs/row-tile.LP8Ae8/5561/traces/centered_square_sum-4093x127-rows_1.json"
+  ]
 }
